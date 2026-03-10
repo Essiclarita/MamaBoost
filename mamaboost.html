@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MamaBoost – L'IA qui agrandit votre commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --dark: #1A1208;
+    --brown: #7A3B1E;
+    --green: #2D6A4F;
+    --green-light: #52B788;
+    --gold: #C9A84C;
+    --sand: #E8D9C0;
+    --muted: #8B7355;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    min-height: 100vh;
+  }
+
+  /* ====== NAV ====== */
+  nav {
+    background: var(--dark);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: var(--green-light); }
+  .nav-tabs { display: flex; gap: 0.25rem; }
+  .nav-tab {
+    background: none; border: none; cursor: pointer;
+    color: #aaa; padding: 0.5rem 1rem; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover { color: white; background: rgba(255,255,255,0.08); }
+  .nav-tab.active { color: var(--gold); background: rgba(201,168,76,0.15); }
+  .nav-badge {
+    background: var(--green); color: white;
+    font-size: 0.7rem; padding: 2px 8px; border-radius: 20px; margin-left: 6px;
+  }
+
+  /* ====== PAGES ====== */
+  .page { display: none; }
+  .page.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ====== HERO ====== */
+  .hero {
+    background: linear-gradient(135deg, var(--dark) 0%, #2A1A08 60%, #1A3020 100%);
+    color: white;
+    padding: 5rem 3rem 4rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    min-height: 520px;
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 2px;
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.2rem; line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em { color: var(--green-light); font-style: normal; }
+  .hero-desc { color: #ccc; font-size: 1.05rem; line-height: 1.7; margin-bottom: 2rem; }
+  .hero-stats { display: flex; gap: 2rem; margin-bottom: 2.5rem; }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 900; }
+  .stat-label { font-size: 0.75rem; color: #888; text-transform: uppercase; letter-spacing: 1px; }
+  .btn-primary {
+    background: var(--green); color: white;
+    padding: 14px 32px; border-radius: 50px; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+    transition: all 0.2s; margin-right: 1rem;
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(45,106,79,0.4); }
+  .btn-outline {
+    background: transparent; color: white;
+    padding: 14px 32px; border-radius: 50px; border: 1px solid rgba(255,255,255,0.3); cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.08); }
+
+  /* phone mockup */
+  .hero-phone {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+  .phone-frame {
+    width: 240px; height: 480px;
+    background: #111;
+    border-radius: 36px;
+    border: 6px solid #333;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6), 0 0 0 1px #444;
+    position: relative;
+  }
+  .phone-screen {
+    background: var(--green);
+    height: 100%; display: flex; flex-direction: column;
+    font-size: 0.75rem;
+  }
+  .phone-header {
+    background: #128C7E; padding: 12px 16px; display: flex; align-items: center; gap: 10px;
+    color: white;
+  }
+  .phone-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--brown));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 1rem;
+  }
+  .phone-header-info .name { font-weight: 600; font-size: 0.85rem; }
+  .phone-header-info .status { font-size: 0.7rem; opacity: 0.8; }
+  .phone-messages { flex: 1; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: #ECE5DD; }
+  .msg { max-width: 80%; padding: 8px 10px; border-radius: 8px; font-size: 0.72rem; line-height: 1.4; }
+  .msg.bot { background: white; align-self: flex-start; border-radius: 0 8px 8px 8px; color: #333; }
+  .msg.user { background: #DCF8C6; align-self: flex-end; border-radius: 8px 0 8px 8px; color: #333; }
+  .msg-time { font-size: 0.6rem; color: #999; text-align: right; margin-top: 2px; }
+  .phone-input { background: white; padding: 10px 12px; display: flex; gap: 8px; align-items: center; }
+  .phone-input-field { flex: 1; background: #f0f0f0; border-radius: 20px; padding: 6px 12px; font-size: 0.7rem; color: #666; }
+  .phone-send { width: 32px; height: 32px; background: #128C7E; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; cursor: pointer; }
+
+  /* ====== FEATURES GRID ====== */
+  .features-section { padding: 4rem 3rem; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; margin-bottom: 0.5rem;
+  }
+  .section-sub { color: var(--muted); margin-bottom: 2.5rem; font-size: 1rem; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem;
+  }
+  .feature-card {
+    background: white; border-radius: 20px; padding: 2rem 1.5rem;
+    border: 1px solid var(--sand);
+    cursor: pointer; transition: all 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: linear-gradient(90deg, var(--green), var(--green-light));
+    transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+  .feature-card:hover::before { transform: scaleX(1); }
+  .feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+  .feature-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .feature-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .feature-badge {
+    display: inline-block; margin-top: 1rem;
+    background: rgba(45,106,79,0.1); color: var(--green);
+    font-size: 0.72rem; font-weight: 600; padding: 3px 10px; border-radius: 20px;
+  }
+
+  /* ====== BOUTIQUE PAGE ====== */
+  .boutique-layout { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 64px); }
+  .boutique-sidebar {
+    background: white; border-right: 1px solid var(--sand);
+    padding: 1.5rem;
+  }
+  .boutique-sidebar h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); margin-bottom: 1rem; }
+  .seller-profile { text-align: center; margin-bottom: 2rem; }
+  .seller-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--green-light));
+    margin: 0 auto 0.75rem;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.8rem; color: white;
+  }
+  .seller-name { font-weight: 700; font-size: 1.1rem; }
+  .seller-loc { color: var(--muted); font-size: 0.85rem; }
+  .seller-rating { color: var(--gold); font-size: 1rem; margin-top: 4px; }
+  .sidebar-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 2rem; }
+  .sidebar-stat { background: var(--cream); border-radius: 12px; padding: 0.75rem; text-align: center; }
+  .sidebar-stat .num { font-weight: 700; font-size: 1.1rem; color: var(--green); }
+  .sidebar-stat .lbl { font-size: 0.7rem; color: var(--muted); }
+  .categories { display: flex; flex-direction: column; gap: 0.5rem; }
+  .cat-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.6rem 0.75rem; border-radius: 10px; cursor: pointer;
+    transition: background 0.2s; font-size: 0.9rem;
+  }
+  .cat-item:hover { background: var(--cream); }
+  .cat-item.active { background: rgba(45,106,79,0.12); color: var(--green); font-weight: 600; }
+
+  .boutique-main { padding: 2rem; }
+  .boutique-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .boutique-topbar h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; }
+  .search-bar {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: white; border: 1px solid var(--sand); border-radius: 50px; padding: 8px 16px;
+  }
+  .search-bar input { border: none; outline: none; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; width: 200px; }
+  .btn-add {
+    background: var(--green); color: white; border: none; cursor: pointer;
+    padding: 10px 20px; border-radius: 50px; font-weight: 600; font-size: 0.9rem;
+    display: flex; align-items: center; gap: 6px; transition: all 0.2s;
+  }
+  .btn-add:hover { background: var(--green-light); }
+
+  .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .product-card {
+    background: white; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--sand); cursor: pointer; transition: all 0.2s;
+    position: relative;
+  }
+  .product-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.1); transform: translateY(-2px); }
+  .product-img {
+    height: 160px; background: linear-gradient(135deg, var(--sand), var(--cream));
+    display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
+    position: relative;
+  }
+  .product-stock {
+    position: absolute; top: 8px; right: 8px;
+    background: var(--green); color: white; font-size: 0.65rem;
+    padding: 2px 8px; border-radius: 20px; font-weight: 600;
+  }
+  .product-stock.low { background: #e74c3c; }
+  .product-info { padding: 1rem; }
+  .product-name { font-weight: 600; font-size: 0.95rem; margin-bottom: 4px; }
+  .product-desc { color: var(--muted); font-size: 0.8rem; margin-bottom: 0.75rem; }
+  .product-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--green); font-weight: 700; }
+  .product-price span { font-family: 'DM Sans', sans-serif; font-size: 0.75rem; color: var(--muted); font-weight: 400; }
+  .product-actions { display: flex; gap: 0.5rem; margin-top: 0.75rem; }
+  .btn-sm {
+    flex: 1; padding: 7px; border-radius: 8px; border: none; cursor: pointer;
+    font-size: 0.8rem; font-weight: 600; transition: all 0.15s;
+  }
+  .btn-share { background: rgba(45,106,79,0.1); color: var(--green); }
+  .btn-share:hover { background: var(--green); color: white; }
+  .btn-order { background: rgba(201,168,76,0.15); color: var(--brown); }
+  .btn-order:hover { background: var(--gold); color: white; }
+  .btn-edit { background: var(--cream); color: var(--dark); }
+  .btn-edit:hover { background: var(--sand); }
+
+  /* ====== CHATBOT PAGE ====== */
+  .chat-layout { display: grid; grid-template-columns: 280px 1fr; height: calc(100vh - 64px); }
+  .chat-sidebar { background: var(--dark); color: white; display: flex; flex-direction: column; }
+  .chat-sidebar-header { padding: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .chat-sidebar-header h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--gold); }
+  .chat-sidebar-header p { font-size: 0.8rem; color: #888; margin-top: 4px; }
+  .modules-list { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+  .module-item {
+    padding: 0.75rem 1rem; border-radius: 10px; cursor: pointer;
+    transition: background 0.2s; display: flex; align-items: center; gap: 0.75rem;
+  }
+  .module-item:hover { background: rgba(255,255,255,0.08); }
+  .module-item.active { background: rgba(82,183,136,0.2); }
+  .module-icon { font-size: 1.2rem; }
+  .module-title { font-size: 0.85rem; font-weight: 500; }
+  .module-sub { font-size: 0.72rem; color: #888; }
+  .module-done { margin-left: auto; color: var(--green-light); font-size: 0.8rem; }
+  .chat-progress { padding: 1rem; border-top: 1px solid rgba(255,255,255,0.1); }
+  .progress-label { font-size: 0.75rem; color: #888; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .progress-bar { height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--green-light)); border-radius: 2px; width: 45%; transition: width 0.5s; }
+
+  .chat-main { display: flex; flex-direction: column; background: var(--cream); }
+  .chat-topbar {
+    background: white; padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--sand);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .chat-module-name { font-weight: 700; font-size: 1rem; }
+  .chat-module-desc { font-size: 0.8rem; color: var(--muted); }
+  .chat-badge { background: rgba(45,106,79,0.12); color: var(--green); font-size: 0.72rem; padding: 3px 10px; border-radius: 20px; font-weight: 600; }
+  .messages-area { flex: 1; overflow-y: auto; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  .chat-msg { display: flex; gap: 0.75rem; max-width: 80%; }
+  .chat-msg.user { flex-direction: row-reverse; align-self: flex-end; }
+  .msg-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .msg-avatar.bot { background: linear-gradient(135deg, var(--green), var(--green-light)); }
+  .msg-avatar.user { background: linear-gradient(135deg, var(--gold), var(--brown)); color: white; font-size: 0.85rem; font-weight: 700; }
+  .msg-bubble { padding: 12px 16px; border-radius: 16px; font-size: 0.9rem; line-height: 1.6; }
+  .chat-msg.bot .msg-bubble { background: white; border-radius: 4px 16px 16px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .chat-msg.user .msg-bubble { background: var(--green); color: white; border-radius: 16px 4px 16px 16px; }
+  .quick-replies { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+  .quick-reply {
+    background: var(--cream); border: 1px solid var(--sand); color: var(--dark);
+    padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 0.82rem;
+    transition: all 0.15s; font-family: 'DM Sans', sans-serif;
+  }
+  .quick-reply:hover { background: var(--green); color: white; border-color: var(--green); }
+
+  .chat-input-area {
+    background: white; padding: 1rem 1.5rem;
+    border-top: 1px solid var(--sand);
+    display: flex; gap: 0.75rem; align-items: center;
+  }
+  .chat-input {
+    flex: 1; border: 1px solid var(--sand); border-radius: 50px;
+    padding: 12px 20px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    outline: none; transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--green); }
+  .chat-send {
+    width: 44px; height: 44px; background: var(--green); color: white;
+    border: none; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center;
+  }
+  .chat-send:hover { background: var(--green-light); transform: scale(1.05); }
+  .voice-btn {
+    width: 44px; height: 44px; background: var(--cream); color: var(--muted);
+    border: 1px solid var(--sand); border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+    transition: all 0.2s;
+  }
+  .voice-btn:hover { background: rgba(201,168,76,0.2); color: var(--gold); }
+
+  /* ====== COMMANDES PAGE ====== */
+  .orders-page { padding: 2rem 3rem; }
+  .orders-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
+  .orders-header h2 { font-family: 'Playfair Display', serif; font-size: 2rem; }
+  .filter-tabs { display: flex; gap: 0.5rem; }
+  .filter-tab {
+    padding: 7px 16px; border-radius: 20px; border: 1px solid var(--sand);
+    background: white; cursor: pointer; font-size: 0.85rem; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .filter-tab.active { background: var(--green); color: white; border-color: var(--green); }
+  .orders-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .order-card {
+    background: white; border-radius: 16px; padding: 1.5rem;
+    border: 1px solid var(--sand); border-left: 4px solid var(--green);
+    cursor: pointer; transition: all 0.2s;
+  }
+  .order-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+  .order-card.pending { border-left-color: var(--gold); }
+  .order-card.cancelled { border-left-color: #e74c3c; }
+  .order-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .order-id { font-weight: 700; font-size: 0.95rem; }
+  .order-date { font-size: 0.8rem; color: var(--muted); }
+  .order-status {
+    font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 20px;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .status-livree { background: rgba(45,106,79,0.12); color: var(--green); }
+  .status-attente { background: rgba(201,168,76,0.15); color: var(--gold); }
+  .status-annulee { background: rgba(231,76,60,0.1); color: #e74c3c; }
+  .order-items { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+  .order-footer { display: flex; justify-content: space-between; align-items: center; }
+  .order-total { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--green); font-weight: 700; }
+  .order-payment { font-size: 0.78rem; color: var(--muted); }
+  .order-payment span { color: var(--dark); font-weight: 500; }
+
+  /* revenue summary */
+  .revenue-summary {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; margin-bottom: 2rem;
+  }
+  .rev-card {
+    background: white; border-radius: 16px; padding: 1.5rem;
+    border: 1px solid var(--sand);
+  }
+  .rev-card .rev-label { font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 1px; }
+  .rev-card .rev-val { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 900; color: var(--dark); }
+  .rev-card .rev-change { font-size: 0.8rem; color: var(--green); margin-top: 4px; }
+  .rev-card .rev-change.neg { color: #e74c3c; }
+
+  /* ====== MODAL ====== */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+    z-index: 200; align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; border-radius: 24px; padding: 2rem; width: 480px; max-height: 80vh; overflow-y: auto;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.2);
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; }
+  .modal-header h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+  .modal-close { background: none; border: none; cursor: pointer; font-size: 1.5rem; color: var(--muted); }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--dark); }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 10px 14px; border: 1px solid var(--sand); border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .emoji-picker { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.5rem; }
+  .emoji-opt { font-size: 1.8rem; cursor: pointer; padding: 6px; border-radius: 8px; border: 2px solid transparent; transition: all 0.15s; }
+  .emoji-opt:hover { background: var(--cream); }
+  .emoji-opt.selected { border-color: var(--green); background: rgba(45,106,79,0.1); }
+  .btn-full { width: 100%; padding: 14px; background: var(--green); color: white; border: none; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: 600; font-family: 'DM Sans', sans-serif; transition: all 0.2s; }
+  .btn-full:hover { background: var(--green-light); }
+
+  /* ====== PAYMENT & DELIVERY MODALS ====== */
+  .modal-wide { width: 560px; }
+  .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem; }
+  .pay-method {
+    border: 2px solid var(--sand); border-radius: 14px; padding: 1rem;
+    cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 0.75rem;
+  }
+  .pay-method:hover { border-color: var(--green-light); background: rgba(82,183,136,0.05); }
+  .pay-method.selected { border-color: var(--green); background: rgba(45,106,79,0.08); }
+  .pay-logo { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+  .pay-logo.wave { background: #1565C0; }
+  .pay-logo.flooz { background: #E65100; }
+  .pay-logo.tmoney { background: #388E3C; }
+  .pay-logo.orange { background: #EF6C00; }
+  .pay-logo.cash { background: var(--sand); }
+  .pay-name { font-weight: 600; font-size: 0.9rem; }
+  .pay-fee { font-size: 0.75rem; color: var(--muted); }
+  .phone-field { display: flex; align-items: center; gap: 0.5rem; }
+  .phone-prefix { background: var(--cream); border: 1px solid var(--sand); border-radius: 8px; padding: 10px 12px; font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+  .order-summary-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.88rem; }
+  .order-summary-line.total { font-weight: 700; font-size: 1rem; border-top: 1px solid var(--sand); padding-top: 10px; margin-top: 4px; }
+  .order-summary-line.total .val { color: var(--green); font-family: 'Playfair Display', serif; }
+
+  /* Delivery address */
+  .address-options { display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.25rem; }
+  .addr-opt {
+    border: 2px solid var(--sand); border-radius: 12px; padding: 0.85rem 1rem;
+    cursor: pointer; transition: all 0.2s; display: flex; align-items: flex-start; gap: 0.75rem;
+  }
+  .addr-opt:hover { border-color: var(--green-light); }
+  .addr-opt.selected { border-color: var(--green); background: rgba(45,106,79,0.06); }
+  .addr-opt .addr-icon { font-size: 1.3rem; margin-top: 2px; }
+  .addr-opt .addr-name { font-weight: 600; font-size: 0.88rem; }
+  .addr-opt .addr-detail { font-size: 0.78rem; color: var(--muted); }
+
+  /* Confirmation / Success screen */
+  .pay-success {
+    text-align: center; padding: 1.5rem 0;
+  }
+  .success-circle {
+    width: 80px; height: 80px; border-radius: 50%; background: rgba(45,106,79,0.12);
+    display: flex; align-items: center; justify-content: center; font-size: 2.5rem;
+    margin: 0 auto 1.5rem; animation: popIn 0.4s ease;
+  }
+  @keyframes popIn { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .pay-success h3 { font-family: 'Playfair Display', serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+  .pay-success p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .receipt-box {
+    background: var(--cream); border-radius: 14px; padding: 1rem 1.25rem;
+    text-align: left; margin-bottom: 1.5rem;
+  }
+  .receipt-row { display: flex; justify-content: space-between; font-size: 0.85rem; padding: 4px 0; }
+  .receipt-row .label { color: var(--muted); }
+  .receipt-row .value { font-weight: 600; }
+
+  /* Tracking timeline */
+  .tracking-steps { display: flex; flex-direction: column; gap: 0; margin: 1.5rem 0; }
+  .track-step { display: flex; gap: 1rem; align-items: flex-start; position: relative; }
+  .track-step:not(:last-child)::after {
+    content: ''; position: absolute; left: 17px; top: 36px;
+    width: 2px; height: calc(100% - 4px); background: var(--sand);
+  }
+  .track-step.done::after { background: var(--green); }
+  .track-dot {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+    border: 2px solid var(--sand); background: white; z-index: 1;
+  }
+  .track-step.done .track-dot { background: var(--green); border-color: var(--green); color: white; }
+  .track-step.active .track-dot { border-color: var(--gold); background: rgba(201,168,76,0.15); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,0.4)} 50%{box-shadow:0 0 0 8px rgba(201,168,76,0)} }
+  .track-info { padding: 4px 0 24px; }
+  .track-title { font-weight: 600; font-size: 0.9rem; }
+  .track-time { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+  /* Cart badge */
+  .cart-fab {
+    position: fixed; bottom: 2rem; left: 2rem;
+    background: var(--green); color: white;
+    width: 56px; height: 56px; border-radius: 50%; border: none; cursor: pointer;
+    font-size: 1.4rem; display: none; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(45,106,79,0.4); z-index: 150; transition: all 0.2s;
+  }
+  .cart-fab:hover { background: var(--green-light); transform: scale(1.08); }
+  .cart-fab.visible { display: flex; }
+  .cart-count {
+    position: absolute; top: -4px; right: -4px;
+    background: var(--gold); color: white; font-size: 0.7rem; font-weight: 700;
+    width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  }
+  /* Cart items in modal */
+  .cart-item { display: flex; align-items: center; gap: 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--sand); }
+  .cart-item-emoji { font-size: 2rem; width: 48px; height: 48px; background: var(--cream); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: 0.9rem; }
+  .cart-item-price { color: var(--green); font-size: 0.85rem; }
+  .qty-ctrl { display: flex; align-items: center; gap: 0.5rem; }
+  .qty-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--sand); background: white; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .qty-btn:hover { background: var(--green); color: white; border-color: var(--green); }
+  .qty-num { font-weight: 700; min-width: 20px; text-align: center; }
+  .cart-remove { color: #e74c3c; cursor: pointer; font-size: 1rem; padding: 4px; }
+
+  /* Modal steps indicator */
+  .modal-steps { display: flex; align-items: center; gap: 0; margin-bottom: 1.5rem; }
+  .modal-step { flex: 1; text-align: center; font-size: 0.75rem; color: var(--muted); padding: 6px; border-bottom: 2px solid var(--sand); }
+  .modal-step.active { color: var(--green); border-color: var(--green); font-weight: 600; }
+  .modal-step.done { color: var(--green-light); border-color: var(--green-light); }
+
+  /* ====== TOAST ====== */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--dark); color: white; padding: 14px 20px; border-radius: 12px;
+    font-size: 0.9rem; z-index: 300; transform: translateY(100px); opacity: 0;
+    transition: all 0.3s; display: flex; align-items: center; gap: 10px;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { font-size: 1.2rem; }
+
+  /* responsive */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
+    .hero-phone { display: none; }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .boutique-layout, .chat-layout { grid-template-columns: 1fr; }
+    .boutique-sidebar, .chat-sidebar { display: none; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .orders-grid { grid-template-columns: 1fr; }
+    .revenue-summary { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Mama<span>Boost</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('accueil')">🏠 Accueil</button>
+    <button class="nav-tab" onclick="showPage('boutique')">🛍️ Ma Boutique</button>
+    <button class="nav-tab" onclick="showPage('formation')">📚 Formation IA <span class="nav-badge">3 modules</span></button>
+    <button class="nav-tab" onclick="showPage('commandes')">📦 Commandes</button>
+  </div>
+</nav>
+
+<!-- ====== PAGE ACCUEIL ====== -->
+<div id="page-accueil" class="page active">
+  <div class="hero">
+    <div>
+      <div class="hero-tag">🌿 Plateforme IA pour entrepreneures</div>
+      <h1>L'IA qui <em>agrandit</em> votre commerce</h1>
+      <p class="hero-desc">MamaBoost aide les jeunes mères togolaises à transformer leurs petits commerces en micro-entreprises digitales connectées — via WhatsApp, TikTok et Mobile Money.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">2 000</div>
+          <div class="stat-label">FCFA/mois</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">+35%</div>
+          <div class="stat-label">Revenus moy.</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">3 min</div>
+          <div class="stat-label">Pour démarrer</div>
+        </div>
+      </div>
+      <button class="btn-primary" onclick="showPage('boutique')">Créer ma boutique</button>
+      <button class="btn-outline" onclick="showPage('formation')">Voir les formations</button>
+    </div>
+    <div class="hero-phone">
+      <div class="phone-frame">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-avatar">M</div>
+            <div class="phone-header-info">
+              <div class="name">MAMABOOST</div>
+              <div class="status">● En ligne</div>
+            </div>
+          </div>
+          <div class="phone-messages">
+            <div class="msg bot">
+              Bonjour Afi ! 👋 Comment fixer le prix de vos produits ? Je peux vous aider !
+              <div class="msg-time">09:14</div>
+            </div>
+            <div class="msg user">
+              Je vends du beurre de karité
+              <div class="msg-time">09:15</div>
+            </div>
+            <div class="msg bot">
+              Excellent choix ! Votre prix conseillé : <strong>1 500 FCFA</strong> (pot 200g). Marge recommandée : 40% 📊
+              <div class="msg-time">09:15</div>
+            </div>
+            <div class="msg user">
+              Merci ! Et pour WhatsApp ?
+              <div class="msg-time">09:16</div>
+            </div>
+            <div class="msg bot">
+              Je génère votre catalogue maintenant... ✨
+              <div class="msg-time">09:16</div>
+            </div>
+          </div>
+          <div class="phone-input">
+            <div class="phone-input-field">Écrire un message…</div>
+            <div class="phone-send">➤</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section">
+    <div class="section-title">Tout ce dont vous avez besoin</div>
+    <div class="section-sub">Une plateforme simple, accessible depuis votre téléphone</div>
+    <div class="features-grid">
+      <div class="feature-card" onclick="showPage('boutique')">
+        <div class="feature-icon">🛍️</div>
+        <h3>Boutique Digitale</h3>
+        <p>Créez votre vitrine en ligne avec photos, prix et contact en quelques clics.</p>
+        <span class="feature-badge">→ Ouvrir ma boutique</span>
+      </div>
+      <div class="feature-card" onclick="showPage('formation')">
+        <div class="feature-icon">🤖</div>
+        <h3>Chatbot IA</h3>
+        <p>Formations audio/vidéo pour fixer vos prix, vendre sur TikTok et WhatsApp.</p>
+        <span class="feature-badge">→ Se former maintenant</span>
+      </div>
+      <div class="feature-card" onclick="showPage('commandes')">
+        <div class="feature-icon">📦</div>
+        <h3>Commandes & Livraison</h3>
+        <p>Gérez vos commandes et paiements Mobile Money en un endroit.</p>
+        <span class="feature-badge">→ Voir les commandes</span>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📢</div>
+        <h3>WhatsApp Marketing</h3>
+        <p>Générez automatiquement vos catalogues pour statuts et groupes WhatsApp.</p>
+        <span class="feature-badge">→ Bientôt disponible</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE BOUTIQUE ====== -->
+<div id="page-boutique" class="page">
+  <div class="boutique-layout">
+    <div class="boutique-sidebar">
+      <div class="seller-profile">
+        <div class="seller-avatar">A</div>
+        <div class="seller-name">Afi Mensah</div>
+        <div class="seller-loc">📍 Lomé, Tokoin</div>
+        <div class="seller-rating">★★★★★ <span style="color:var(--muted);font-size:0.8rem">4.9</span></div>
+      </div>
+      <div class="sidebar-stats">
+        <div class="sidebar-stat">
+          <div class="num">12</div>
+          <div class="lbl">Produits</div>
+        </div>
+        <div class="sidebar-stat">
+          <div class="num">47</div>
+          <div class="lbl">Ventes</div>
+        </div>
+        <div class="sidebar-stat">
+          <div class="num" style="color:var(--gold)">94K</div>
+          <div class="lbl">FCFA ce mois</div>
+        </div>
+        <div class="sidebar-stat">
+          <div class="num">4.9★</div>
+          <div class="lbl">Avis</div>
+        </div>
+      </div>
+      <h3>Catégories</h3>
+      <div class="categories">
+        <div class="cat-item active" onclick="filterCat(this,'all')">🏪 <div><div class="module-title">Tous les produits</div></div></div>
+        <div class="cat-item" onclick="filterCat(this,'cosmetique')">💆 <div><div class="module-title">Cosmétiques</div></div></div>
+        <div class="cat-item" onclick="filterCat(this,'alimentation')">🥘 <div><div class="module-title">Alimentation</div></div></div>
+        <div class="cat-item" onclick="filterCat(this,'vetements')">👗 <div><div class="module-title">Vêtements</div></div></div>
+        <div class="cat-item" onclick="filterCat(this,'artisanat')">🧺 <div><div class="module-title">Artisanat</div></div></div>
+      </div>
+    </div>
+    <div class="boutique-main">
+      <div class="boutique-topbar">
+        <h2>Ma Boutique</h2>
+        <div style="display:flex;gap:0.75rem;align-items:center">
+          <div class="search-bar">
+            <span>🔍</span>
+            <input type="text" placeholder="Rechercher un produit…" oninput="searchProducts(this.value)">
+          </div>
+          <button class="btn-add" onclick="openModal()">+ Ajouter un produit</button>
+        </div>
+      </div>
+      <div class="products-grid" id="products-grid">
+        <!-- Products injected by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE FORMATION ====== -->
+<div id="page-formation" class="page">
+  <div class="chat-layout">
+    <div class="chat-sidebar">
+      <div class="chat-sidebar-header">
+        <h3>🤖 Formation IA</h3>
+        <p>Apprenez à votre rythme</p>
+      </div>
+      <div class="modules-list">
+        <div class="module-item active" onclick="loadModule(0,this)">
+          <div class="module-icon">💰</div>
+          <div>
+            <div class="module-title">Fixer ses prix</div>
+            <div class="module-sub">Calcul de marge & rentabilité</div>
+          </div>
+          <div class="module-done">✓</div>
+        </div>
+        <div class="module-item" onclick="loadModule(1,this)">
+          <div class="module-icon">📱</div>
+          <div>
+            <div class="module-title">Vendre sur TikTok</div>
+            <div class="module-sub">Créer des vidéos qui vendent</div>
+          </div>
+        </div>
+        <div class="module-item" onclick="loadModule(2,this)">
+          <div class="module-icon">💬</div>
+          <div>
+            <div class="module-title">WhatsApp Business</div>
+            <div class="module-sub">Catalogues & groupes</div>
+          </div>
+        </div>
+        <div class="module-item" onclick="loadModule(3,this)">
+          <div class="module-icon">📸</div>
+          <div>
+            <div class="module-title">Photos de produits</div>
+            <div class="module-sub">Avec votre téléphone</div>
+          </div>
+        </div>
+        <div class="module-item" onclick="loadModule(4,this)">
+          <div class="module-icon">💳</div>
+          <div>
+            <div class="module-title">Mobile Money</div>
+            <div class="module-sub">Gérer les paiements</div>
+          </div>
+        </div>
+        <div class="module-item" onclick="loadModule(5,this)">
+          <div class="module-icon">📊</div>
+          <div>
+            <div class="module-title">Micro-prêts & Épargne</div>
+            <div class="module-sub">Services financiers</div>
+          </div>
+        </div>
+      </div>
+      <div class="chat-progress">
+        <div class="progress-label"><span>Progression</span><span>45%</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+      </div>
+    </div>
+    <div class="chat-main">
+      <div class="chat-topbar">
+        <div style="font-size:2rem" id="chat-module-icon">💰</div>
+        <div>
+          <div class="chat-module-name" id="chat-module-name">Fixer ses prix</div>
+          <div class="chat-module-desc" id="chat-module-desc">Apprenez à calculer vos marges et fixer vos prix de vente</div>
+        </div>
+        <div class="chat-badge" id="chat-module-level">Niveau 1</div>
+      </div>
+      <div class="messages-area" id="messages-area">
+        <!-- messages injected -->
+      </div>
+      <div class="chat-input-area">
+        <button class="voice-btn" onclick="showToast('🎤 Mode vocal bientôt disponible !')">🎤</button>
+        <input class="chat-input" id="chat-input" type="text" placeholder="Répondre ou poser une question…" onkeydown="if(event.key==='Enter')sendMsg()">
+        <button class="chat-send" onclick="sendMsg()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== PAGE COMMANDES ====== -->
+<div id="page-commandes" class="page">
+  <div class="orders-page">
+    <div class="orders-header">
+      <h2>Commandes & Revenus</h2>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterOrders('all',this)">Toutes</button>
+        <button class="filter-tab" onclick="filterOrders('livree',this)">Livrées ✓</button>
+        <button class="filter-tab" onclick="filterOrders('attente',this)">En attente ⏳</button>
+        <button class="filter-tab" onclick="filterOrders('annulee',this)">Annulées ✗</button>
+      </div>
+    </div>
+    <div class="revenue-summary">
+      <div class="rev-card">
+        <div class="rev-label">Ce mois</div>
+        <div class="rev-val">94 500</div>
+        <div class="rev-change">↑ +23% vs mois dernier</div>
+        <div style="font-size:0.75rem;color:var(--muted)">FCFA</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-label">Commandes</div>
+        <div class="rev-val">47</div>
+        <div class="rev-change">↑ +8 nouvelles</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-label">Panier moyen</div>
+        <div class="rev-val">2 011</div>
+        <div class="rev-change">↑ +12%</div>
+        <div style="font-size:0.75rem;color:var(--muted)">FCFA</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-label">Commission MamaBoost</div>
+        <div class="rev-val">1 890</div>
+        <div class="rev-change neg">2% des ventes</div>
+        <div style="font-size:0.75rem;color:var(--muted)">FCFA</div>
+      </div>
+    </div>
+    <div class="orders-grid" id="orders-grid">
+      <!-- injected -->
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AJOUT PRODUIT -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Ajouter un produit</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="form-group">
+      <label>Nom du produit</label>
+      <input type="text" id="prod-name" placeholder="Ex: Beurre de karité naturel">
+    </div>
+    <div class="form-group">
+      <label>Icône du produit</label>
+      <div class="emoji-picker" id="emoji-picker">
+        <span class="emoji-opt selected" onclick="selectEmoji(this)">🧴</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🧁</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🥘</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">👗</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🧺</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">💄</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🫙</span>
+        <span class="emoji-opt" onclick="selectEmoji(this)">🌿</span>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Prix de vente (FCFA)</label>
+        <input type="number" id="prod-price" placeholder="Ex: 1500">
+      </div>
+      <div class="form-group">
+        <label>Stock disponible</label>
+        <input type="number" id="prod-stock" placeholder="Ex: 20">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Catégorie</label>
+      <select id="prod-cat">
+        <option value="cosmetique">💆 Cosmétiques</option>
+        <option value="alimentation">🥘 Alimentation</option>
+        <option value="vetements">👗 Vêtements</option>
+        <option value="artisanat">🧺 Artisanat</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Description courte</label>
+      <textarea id="prod-desc" rows="2" placeholder="Décrivez votre produit en quelques mots…"></textarea>
+    </div>
+    <button class="btn-full" onclick="addProduct()">✓ Ajouter à ma boutique</button>
+  </div>
+</div>
+
+<!-- CART FAB -->
+<button class="cart-fab" id="cart-fab" onclick="openCartModal()">
+  🛒<span class="cart-count" id="cart-count">0</span>
+</button>
+
+<!-- MODAL PANIER -->
+<div class="modal-overlay" id="modal-cart">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h3>🛒 Mon Panier</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div id="cart-items-list"></div>
+    <div id="cart-empty" style="text-align:center;padding:2rem;color:var(--muted);display:none">
+      <div style="font-size:3rem;margin-bottom:1rem">🛒</div>
+      <p>Votre panier est vide</p>
+    </div>
+    <div id="cart-footer">
+      <div class="order-summary-line total" style="margin-top:1rem">
+        <span>Total</span><span class="val" id="cart-total-display">0 FCFA</span>
+      </div>
+      <button class="btn-full" style="margin-top:1rem" onclick="proceedToDelivery()">→ Choisir la livraison</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL COMMANDE RAPIDE (depuis boutique) -->
+<div class="modal-overlay" id="modal-order">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="order-prod-title">Commander</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div id="order-prod-preview" style="display:flex;align-items:center;gap:1rem;background:var(--cream);border-radius:14px;padding:1rem;margin-bottom:1.5rem">
+      <div style="font-size:3rem" id="order-prod-emoji">🧴</div>
+      <div>
+        <div style="font-weight:700" id="order-prod-name2">-</div>
+        <div style="color:var(--green);font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700" id="order-prod-price2">-</div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Quantité</label>
+      <div class="qty-ctrl" style="justify-content:flex-start;gap:1rem">
+        <button class="qty-btn" style="width:36px;height:36px;font-size:1.2rem" onclick="changeQty(-1)">−</button>
+        <span class="qty-num" id="order-qty" style="font-size:1.2rem;font-weight:700">1</span>
+        <button class="qty-btn" style="width:36px;height:36px;font-size:1.2rem" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+    <div class="order-summary-line total" style="margin-bottom:1.5rem">
+      <span>Sous-total</span><span class="val" id="order-subtotal">0 FCFA</span>
+    </div>
+    <div style="display:flex;gap:0.75rem">
+      <button class="btn-full" style="background:var(--cream);color:var(--dark);flex:1" onclick="addToCart()">+ Ajouter au panier</button>
+      <button class="btn-full" style="flex:1" onclick="addToCartAndCheckout()">Commander maintenant →</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL LIVRAISON -->
+<div class="modal-overlay" id="modal-delivery">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h3>📍 Adresse de livraison</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-steps">
+      <div class="modal-step done">🛒 Panier</div>
+      <div class="modal-step active">📍 Livraison</div>
+      <div class="modal-step">💳 Paiement</div>
+      <div class="modal-step">✓ Confirmation</div>
+    </div>
+    <div class="address-options">
+      <div class="addr-opt selected" id="addr-0" onclick="selectAddr(0)">
+        <div class="addr-icon">🏠</div>
+        <div>
+          <div class="addr-name">Domicile — Tokoin, Lomé</div>
+          <div class="addr-detail">Rue 42, face Pharmacie Centrale · ~30 min</div>
+        </div>
+      </div>
+      <div class="addr-opt" id="addr-1" onclick="selectAddr(1)">
+        <div class="addr-icon">🏪</div>
+        <div>
+          <div class="addr-name">Marché de Kodjoviakopé</div>
+          <div class="addr-detail">Stand B-17, marché principal · ~45 min</div>
+        </div>
+      </div>
+      <div class="addr-opt" id="addr-2" onclick="selectAddr(2)">
+        <div class="addr-icon">📦</div>
+        <div>
+          <div class="addr-name">Point relais MamaBoost — Bè</div>
+          <div class="addr-detail">Retrait gratuit · Disponible demain matin</div>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Instructions spéciales (optionnel)</label>
+      <textarea id="delivery-note" rows="2" placeholder="Ex: Appeler avant de livrer, maison bleue…"></textarea>
+    </div>
+    <div style="display:flex;gap:0.75rem">
+      <div style="background:var(--cream);border-radius:10px;padding:10px 14px;font-size:0.85rem;flex:1">
+        🚚 Livraison : <strong id="delivery-fee-display">500 FCFA</strong>
+      </div>
+      <div style="background:var(--cream);border-radius:10px;padding:10px 14px;font-size:0.85rem;flex:1">
+        ⏱ Délai : <strong id="delivery-time-display">30–60 min</strong>
+      </div>
+    </div>
+    <button class="btn-full" style="margin-top:1.25rem" onclick="proceedToPayment()">→ Choisir le paiement</button>
+  </div>
+</div>
+
+<!-- MODAL PAIEMENT -->
+<div class="modal-overlay" id="modal-payment">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h3>💳 Paiement Mobile Money</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="modal-steps">
+      <div class="modal-step done">🛒 Panier</div>
+      <div class="modal-step done">📍 Livraison</div>
+      <div class="modal-step active">💳 Paiement</div>
+      <div class="modal-step">✓ Confirmation</div>
+    </div>
+    <div class="pay-methods">
+      <div class="pay-method selected" id="pay-wave" onclick="selectPay('wave')">
+        <div class="pay-logo wave">🌊</div>
+        <div><div class="pay-name">Wave</div><div class="pay-fee">Frais : 1%</div></div>
+      </div>
+      <div class="pay-method" id="pay-flooz" onclick="selectPay('flooz')">
+        <div class="pay-logo flooz">🔴</div>
+        <div><div class="pay-name">Flooz (Moov)</div><div class="pay-fee">Frais : 1.5%</div></div>
+      </div>
+      <div class="pay-method" id="pay-tmoney" onclick="selectPay('tmoney')">
+        <div class="pay-logo tmoney">💚</div>
+        <div><div class="pay-name">T-Money (Togocel)</div><div class="pay-fee">Frais : 1%</div></div>
+      </div>
+      <div class="pay-method" id="pay-orange" onclick="selectPay('orange')">
+        <div class="pay-logo orange">🟠</div>
+        <div><div class="pay-name">Orange Money</div><div class="pay-fee">Frais : 1.5%</div></div>
+      </div>
+      <div class="pay-method" id="pay-cash" onclick="selectPay('cash')" style="grid-column:span 2">
+        <div class="pay-logo cash">💵</div>
+        <div><div class="pay-name">Paiement à la livraison</div><div class="pay-fee">Cash · Pas de frais</div></div>
+      </div>
+    </div>
+    <div id="phone-input-section" class="form-group">
+      <label>Numéro Mobile Money</label>
+      <div class="phone-field">
+        <div class="phone-prefix">+228</div>
+        <input type="tel" id="pay-phone" placeholder="90 00 00 00" style="flex:1;border:1px solid var(--sand);border-radius:8px;padding:10px 14px;font-size:0.9rem;outline:none">
+      </div>
+    </div>
+    <div style="background:var(--cream);border-radius:12px;padding:1rem;margin-bottom:1.25rem">
+      <div class="order-summary-line"><span>Articles</span><span id="pay-articles-total">-</span></div>
+      <div class="order-summary-line"><span>Livraison</span><span id="pay-delivery-cost">-</span></div>
+      <div class="order-summary-line"><span id="pay-fee-label">Frais Wave (1%)</span><span id="pay-fee-amount">-</span></div>
+      <div class="order-summary-line total"><span>Total à payer</span><span class="val" id="pay-grand-total">-</span></div>
+    </div>
+    <button class="btn-full" id="pay-btn" onclick="confirmPayment()">✓ Confirmer le paiement</button>
+  </div>
+</div>
+
+<!-- MODAL CONFIRMATION / TRACKING -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal modal-wide">
+    <div class="modal-header">
+      <h3>Suivi de commande</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div class="pay-success">
+      <div class="success-circle">✓</div>
+      <h3>Commande confirmée !</h3>
+      <p>Votre paiement a été reçu. Vous recevrez une confirmation sur WhatsApp.</p>
+    </div>
+    <div class="receipt-box">
+      <div class="receipt-row"><span class="label">Référence</span><span class="value" id="conf-ref">-</span></div>
+      <div class="receipt-row"><span class="label">Montant payé</span><span class="value" id="conf-amount">-</span></div>
+      <div class="receipt-row"><span class="label">Méthode</span><span class="value" id="conf-method">-</span></div>
+      <div class="receipt-row"><span class="label">Livraison</span><span class="value" id="conf-delivery">-</span></div>
+    </div>
+    <div class="tracking-steps" id="tracking-steps">
+      <div class="track-step done">
+        <div class="track-dot">✓</div>
+        <div class="track-info"><div class="track-title">Commande reçue</div><div class="track-time" id="t1-time">-</div></div>
+      </div>
+      <div class="track-step done">
+        <div class="track-dot">💳</div>
+        <div class="track-info"><div class="track-title">Paiement confirmé</div><div class="track-time" id="t2-time">-</div></div>
+      </div>
+      <div class="track-step active">
+        <div class="track-dot">📦</div>
+        <div class="track-info"><div class="track-title">Préparation en cours</div><div class="track-time">En cours…</div></div>
+      </div>
+      <div class="track-step">
+        <div class="track-dot">🚚</div>
+        <div class="track-info"><div class="track-title">En cours de livraison</div><div class="track-time">À venir</div></div>
+      </div>
+      <div class="track-step">
+        <div class="track-dot">🏠</div>
+        <div class="track-info"><div class="track-title">Livré</div><div class="track-time">À venir</div></div>
+      </div>
+    </div>
+    <button class="btn-full" onclick="closeAllModals();showPage('commandes')">Voir toutes mes commandes</button>
+  </div>
+</div>
+
+<!-- MODAL PAYER COMMANDE EXISTANTE -->
+<div class="modal-overlay" id="modal-pay-existing">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="pay-existing-title">💳 Payer la commande</h3>
+      <button class="modal-close" onclick="closeAllModals()">✕</button>
+    </div>
+    <div id="pay-existing-content"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon" id="toast-icon">✓</span>
+  <span id="toast-msg">Action effectuée</span>
+</div>
+
+<script>
+// ====== DATA ======
+let products = [
+  { id:1, name:'Beurre de Karité', emoji:'🧴', price:1500, stock:18, cat:'cosmetique', desc:'100% naturel, hydratation intense', sold:23 },
+  { id:2, name:'Piment moulu', emoji:'🌶️', price:800, stock:5, cat:'alimentation', desc:'Épice locale, arôme authentique', sold:41 },
+  { id:3, name:'Tissu Wax', emoji:'👗', price:3500, stock:12, cat:'vetements', desc:'Motifs traditionnels togolais', sold:8 },
+  { id:4, name:'Savon Noir', emoji:'🫧', price:650, stock:30, cat:'cosmetique', desc:'Exfoliant naturel au karité', sold:15 },
+  { id:5, name:'Huile de coco', emoji:'🥥', price:1200, stock:2, cat:'cosmetique', desc:'Pressée à froid, non raffinée', sold:19 },
+  { id:6, name:'Panier tressé', emoji:'🧺', price:5000, stock:7, cat:'artisanat', desc:'Fait main, coloré', sold:4 },
+];
+
+let orders = [
+  { id:'#1042', date:'08 mars 2026', items:'Beurre de Karité x2, Savon Noir x1', total:3650, payment:'Wave', status:'livree' },
+  { id:'#1041', date:'07 mars 2026', items:'Tissu Wax x1', total:3500, payment:'Flooz', status:'attente' },
+  { id:'#1040', date:'06 mars 2026', items:'Piment moulu x3, Huile de coco x1', total:3600, payment:'Orange Money', status:'livree' },
+  { id:'#1039', date:'05 mars 2026', items:'Panier tressé x1', total:5000, payment:'Cash', status:'livree' },
+  { id:'#1038', date:'04 mars 2026', items:'Beurre de Karité x1, Huile de coco x2', total:3900, payment:'Wave', status:'attente' },
+  { id:'#1037', date:'03 mars 2026', items:'Savon Noir x5', total:3250, payment:'Flooz', status:'annulee' },
+];
+
+const modules = [
+  { icon:'💰', name:'Fixer ses prix', desc:'Apprenez à calculer vos marges et fixer vos prix de vente', level:'Niveau 1',
+    msgs: [
+      { from:'bot', text:"Bonjour ! 🌟 Je suis votre coach MamaBoost. Aujourd'hui, on apprend à fixer vos prix correctement. Prête ?", replies:["Oui, je suis prête !", "Rappelle-moi la dernière leçon"] },
+      { from:'bot', text:"Super ! La règle de base : Prix de vente = Coût de revient + Marge (20–50%). Par exemple, si votre beurre de karité vous coûte 800 FCFA à produire, vendez-le à 1 200–1 600 FCFA.", replies:["Comment calculer le coût ?","Et pour la concurrence ?"] },
+    ]
+  },
+  { icon:'📱', name:'Vendre sur TikTok', desc:'Créez des vidéos courtes qui attirent des clients', level:'Niveau 2',
+    msgs: [
+      { from:'bot', text:"TikTok compte plus de 10 millions d'utilisateurs en Afrique de l'Ouest 📱. Une vidéo de 30 secondes peut vous rapporter 50+ clients. Commençons !", replies:["Que filmer ?","Je n'ai pas de données"] },
+    ]
+  },
+  { icon:'💬', name:'WhatsApp Business', desc:'Catalogues, groupes et statuts pour vendre', level:'Niveau 2',
+    msgs: [
+      { from:'bot', text:"WhatsApp Business est gratuit et puissant 💬. Avec un catalogue produit bien fait, vos clients commandent sans même vous appeler. Je vous guide !", replies:["Créer mon catalogue","Configurer mon profil"] },
+    ]
+  },
+  { icon:'📸', name:'Photos de produits', desc:'De belles photos avec votre téléphone', level:'Niveau 1',
+    msgs: [
+      { from:'bot', text:"Une bonne photo = +40% de ventes 📸. Pas besoin d'appareil professionnel — votre téléphone suffit ! Le secret : lumière naturelle + fond neutre.", replies:["Montrez-moi un exemple","Conseils pour la lumière"] },
+    ]
+  },
+  { icon:'💳', name:'Mobile Money', desc:'Gérer TF M-Money, Wave, Flooz, Orange', level:'Niveau 1',
+    msgs: [
+      { from:'bot', text:"Mobile Money c'est simple et sécurisé 💳. Wave, Flooz, T-Money, Orange Money — acceptez-les tous pour ne perdre aucun client !", replies:["Comment afficher mon numéro ?","Frais de transaction ?"] },
+    ]
+  },
+  { icon:'📊', name:'Micro-prêts & Épargne', desc:'Accéder au financement pour grandir', level:'Avancé',
+    msgs: [
+      { from:'bot', text:"MamaBoost vous connecte aux institutions Fintech 🏦. Avec 3 mois d'historique de ventes sur la plateforme, vous pouvez demander un micro-prêt de 25 000–200 000 FCFA.", replies:["Je veux en savoir plus","Comment ça marche ?"] },
+    ]
+  },
+];
+
+let currentMsgs = [];
+let currentFilter = 'all';
+let selectedEmoji = '🧴';
+
+// ====== NAVIGATION ======
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  const idx = ['accueil','boutique','formation','commandes'].indexOf(page);
+  document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+  if (page === 'boutique') renderProducts();
+  if (page === 'formation') { loadModule(0, document.querySelector('.module-item')); }
+  if (page === 'commandes') renderOrders('all');
+}
+
+// ====== PRODUCTS ======
+function renderProducts(filter='all', search='') {
+  const grid = document.getElementById('products-grid');
+  let list = products.filter(p => (filter==='all' || p.cat===filter) && (p.name.toLowerCase().includes(search.toLowerCase()) || !search));
+  grid.innerHTML = list.map(p => `
+    <div class="product-card">
+      <div class="product-img">
+        ${p.emoji}
+        <div class="product-stock ${p.stock <= 5 ? 'low' : ''}">${p.stock <= 5 ? '⚠ Stock bas' : 'En stock'}</div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-price">${p.price.toLocaleString()} <span>FCFA · ${p.sold} vendus</span></div>
+        <div class="product-actions">
+          <button class="btn-sm btn-share" onclick="shareProduct(${p.id})">📤 Partager</button>
+          <button class="btn-sm btn-order" onclick="openOrderModal(${p.id})">🛒 Commander</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCat(el, cat) {
+  document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts(cat);
+}
+
+function searchProducts(val) { renderProducts('all', val); }
+
+function shareProduct(id) {
+  const p = products.find(x => x.id === id);
+  showToast(`📤 Catalogue WhatsApp généré pour "${p.name}" !`);
+}
+
+// ====== MODAL ======
+function openModal() { document.getElementById('modal').classList.add('open'); }
+function closeModal() { document.getElementById('modal').classList.remove('open'); }
+
+function selectEmoji(el) {
+  document.querySelectorAll('.emoji-opt').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedEmoji = el.textContent;
+}
+
+function addProduct() {
+  const name = document.getElementById('prod-name').value.trim();
+  const price = parseInt(document.getElementById('prod-price').value);
+  const stock = parseInt(document.getElementById('prod-stock').value);
+  const cat = document.getElementById('prod-cat').value;
+  const desc = document.getElementById('prod-desc').value.trim();
+  if (!name || !price || !stock) { showToast('⚠️ Veuillez remplir tous les champs'); return; }
+  products.push({ id: Date.now(), name, emoji: selectedEmoji, price, stock, cat, desc: desc || 'Nouveau produit', sold: 0 });
+  closeModal();
+  renderProducts();
+  showToast(`✅ "${name}" ajouté à votre boutique !`);
+  document.getElementById('prod-name').value='';
+  document.getElementById('prod-price').value='';
+  document.getElementById('prod-stock').value='';
+  document.getElementById('prod-desc').value='';
+}
+
+// ====== CHAT ======
+function loadModule(idx, el) {
+  document.querySelectorAll('.module-item').forEach(m => m.classList.remove('active'));
+  el.classList.add('active');
+  const mod = modules[idx];
+  document.getElementById('chat-module-icon').textContent = mod.icon;
+  document.getElementById('chat-module-name').textContent = mod.name;
+  document.getElementById('chat-module-desc').textContent = mod.desc;
+  document.getElementById('chat-module-level').textContent = mod.level;
+  currentMsgs = [];
+  const area = document.getElementById('messages-area');
+  area.innerHTML = '';
+  mod.msgs.forEach((m, i) => {
+    setTimeout(() => addChatMsg(m.from, m.text, i === mod.msgs.length-1 ? m.replies : null), i * 400);
+  });
+}
+
+function addChatMsg(from, text, replies=null) {
+  const area = document.getElementById('messages-area');
+  const div = document.createElement('div');
+  div.className = `chat-msg ${from}`;
+  const avatarHTML = from === 'bot'
+    ? `<div class="msg-avatar bot">🤖</div>`
+    : `<div class="msg-avatar user">AF</div>`;
+  let repliesHTML = '';
+  if (replies) {
+    repliesHTML = `<div class="quick-replies">${replies.map(r => `<button class="quick-reply" onclick="pickReply('${r}')">${r}</button>`).join('')}</div>`;
+  }
+  div.innerHTML = avatarHTML + `<div><div class="msg-bubble">${text}</div>${repliesHTML}</div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+}
+
+function pickReply(text) {
+  addChatMsg('user', text);
+  setTimeout(() => {
+    const responses = {
+      "Oui, je suis prête !": "Parfait ! 🎉 Calculons ensemble. Quel produit vendez-vous ?",
+      "Rappelle-moi la dernière leçon": "La dernière fois, on a vu comment identifier vos clients cibles. Aujourd'hui on passe au pricing ! 💪",
+      "Comment calculer le coût ?": "Coût = matières premières + transport + votre temps de travail (comptez au moins 500 FCFA/heure). Simple !",
+      "Et pour la concurrence ?": "Regardez ce que vendent vos voisines au marché et sur WhatsApp. Soyez compétitive, mais ne cassez pas vos prix !",
+      "Que filmer ?": "Filmez votre produit en action ! Montrez-vous en train de l'utiliser ou de le préparer. L'authenticité attire les clients.",
+      "Je n'ai pas de données": "Pas de souci ! Connectez-vous au WiFi d'un ami ou utilisez une connexion lente — les vidéos TikTok se chargent même avec peu de données.",
+      "Créer mon catalogue": "Je génère votre catalogue WhatsApp maintenant... Envoyez-moi vos 3 meilleurs produits et leurs prix !",
+      "Configurer mon profil": "Dans WhatsApp Business : Paramètres → Profil → Ajoutez photo, description, adresse et horaires. Clients = confiance !",
+      "Montrez-moi un exemple": "📸 Astuce : Posez votre produit sur un tissu wax coloré, près d'une fenêtre le matin. Prenez 5 photos et gardez la meilleure !",
+      "Conseils pour la lumière": "La lumière naturelle du matin (8h-10h) est parfaite. Évitez le flash — il aplatit les couleurs et fait paraître les produits moins appétissants.",
+      "Comment afficher mon numéro ?": "Ajoutez votre numéro Mobile Money à votre boutique MamaBoost et en description WhatsApp. Les clients vous trouveront facilement !",
+      "Frais de transaction ?": "Wave : 1%, Flooz : variable. Astuce : proposez au client de payer les frais ou ajustez votre prix de 2%.",
+      "Je veux en savoir plus": "Pour un micro-prêt, vous avez besoin de 3 mois d'historique MamaBoost + une pièce d'identité. Taux : 2–4%/mois.",
+      "Comment ça marche ?": "1. Vendez régulièrement sur MamaBoost pendant 3 mois. 2. Faites une demande. 3. Réponse en 48h ! Simple et rapide.",
+    };
+    const reply = responses[text] || "Très bonne question ! Je vais vous préparer une réponse détaillée. Continuons votre apprentissage... 💡";
+    addChatMsg('bot', reply, ["Continuer la leçon", "Poser une autre question"]);
+  }, 600);
+}
+
+function sendMsg() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  addChatMsg('user', text);
+  input.value = '';
+  setTimeout(() => {
+    addChatMsg('bot', `Je vois votre question sur "${text}". C'est un excellent point ! En tant que vendeuse togolaise, l'essentiel est de valoriser vos produits locaux et de rester constante. Avez-vous d'autres questions ?`, ['Continuer', 'Module suivant']);
+  }, 700);
+}
+
+// ====== ORDERS ======
+function renderOrders(filter) {
+  const grid = document.getElementById('orders-grid');
+  let list = filter === 'all' ? orders : orders.filter(o => o.status === filter);
+  grid.innerHTML = list.map(o => `
+    <div class="order-card ${o.status === 'attente' ? 'pending' : o.status === 'annulee' ? 'cancelled' : ''}" onclick="openOrderDetail('${o.id}')">
+      <div class="order-top">
+        <div>
+          <div class="order-id">${o.id}</div>
+          <div class="order-date">${o.date}</div>
+        </div>
+        <div class="order-status status-${o.status}">${o.status === 'livree' ? '✓ Livrée' : o.status === 'attente' ? '⏳ En attente' : '✗ Annulée'}</div>
+      </div>
+      <div class="order-items">🛍️ ${o.items}</div>
+      <div class="order-footer">
+        <div class="order-total">${o.total.toLocaleString()} FCFA</div>
+        <div class="order-payment">Via <span>${o.payment}</span> ${o.status==='attente'?'<span style="color:var(--gold);font-size:0.75rem;margin-left:8px;cursor:pointer" onclick="event.stopPropagation();openPayModal(\''+o.id+'\')">💳 Payer</span>':''}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterOrders(f, el) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderOrders(f);
+}
+
+// ====== CART STATE ======
+let cart = [];
+let currentOrderProductId = null;
+let currentOrderQty = 1;
+let selectedPayMethod = 'wave';
+let selectedAddrIdx = 0;
+let currentPayOrderId = null;
+
+const deliveryOptions = [
+  { name:'Domicile — Tokoin', fee:500, time:'30–60 min' },
+  { name:'Marché Kodjoviakopé', fee:700, time:'45–90 min' },
+  { name:'Point relais Bè', fee:0, time:'Demain matin' },
+];
+
+const payFees = { wave:0.01, flooz:0.015, tmoney:0.01, orange:0.015, cash:0 };
+const payNames = { wave:'Wave', flooz:'Flooz (Moov)', tmoney:'T-Money', orange:'Orange Money', cash:'Paiement à la livraison' };
+
+// ====== CART FUNCTIONS ======
+function updateCartFab() {
+  const total = cart.reduce((s,i)=>s+i.qty, 0);
+  const fab = document.getElementById('cart-fab');
+  const badge = document.getElementById('cart-count');
+  badge.textContent = total;
+  if (total > 0) fab.classList.add('visible');
+  else fab.classList.remove('visible');
+}
+
+function openOrderModal(productId) {
+  currentOrderProductId = productId;
+  currentOrderQty = 1;
+  const p = products.find(x=>x.id===productId);
+  document.getElementById('order-prod-title').textContent = 'Commander — ' + p.name;
+  document.getElementById('order-prod-emoji').textContent = p.emoji;
+  document.getElementById('order-prod-name2').textContent = p.name;
+  document.getElementById('order-prod-price2').textContent = p.price.toLocaleString() + ' FCFA';
+  document.getElementById('order-qty').textContent = 1;
+  document.getElementById('order-subtotal').textContent = p.price.toLocaleString() + ' FCFA';
+  document.getElementById('modal-order').classList.add('open');
+}
+
+function changeQty(delta) {
+  const p = products.find(x=>x.id===currentOrderProductId);
+  currentOrderQty = Math.max(1, Math.min(p.stock, currentOrderQty + delta));
+  document.getElementById('order-qty').textContent = currentOrderQty;
+  document.getElementById('order-subtotal').textContent = (p.price * currentOrderQty).toLocaleString() + ' FCFA';
+}
+
+function addToCart() {
+  const p = products.find(x=>x.id===currentOrderProductId);
+  const existing = cart.find(c=>c.id===p.id);
+  if (existing) existing.qty = Math.min(p.stock, existing.qty + currentOrderQty);
+  else cart.push({ id:p.id, name:p.name, emoji:p.emoji, price:p.price, qty:currentOrderQty });
+  updateCartFab();
+  closeAllModals();
+  showToast(`✅ ${p.name} ajouté au panier !`);
+}
+
+function addToCartAndCheckout() {
+  addToCart();
+  setTimeout(() => openCartModal(), 300);
+}
+
+function openCartModal() {
+  renderCartItems();
+  document.getElementById('modal-cart').classList.add('open');
+}
+
+function renderCartItems() {
+  const list = document.getElementById('cart-items-list');
+  const empty = document.getElementById('cart-empty');
+  const footer = document.getElementById('cart-footer');
+  if (cart.length === 0) {
+    list.innerHTML = ''; empty.style.display = 'block'; footer.style.display = 'none';
+    return;
+  }
+  empty.style.display = 'none'; footer.style.display = 'block';
+  list.innerHTML = cart.map((item,i) => `
+    <div class="cart-item">
+      <div class="cart-item-emoji">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${item.price.toLocaleString()} FCFA</div>
+      </div>
+      <div class="qty-ctrl">
+        <button class="qty-btn" onclick="updateCartQty(${i},-1)">−</button>
+        <span class="qty-num">${item.qty}</span>
+        <button class="qty-btn" onclick="updateCartQty(${i},1)">+</button>
+      </div>
+      <span class="cart-remove" onclick="removeFromCart(${i})">🗑</span>
+    </div>
+  `).join('');
+  const total = cart.reduce((s,c)=>s+(c.price*c.qty),0);
+  document.getElementById('cart-total-display').textContent = total.toLocaleString() + ' FCFA';
+}
+
+function updateCartQty(idx, delta) {
+  const p = products.find(x=>x.id===cart[idx].id);
+  cart[idx].qty = Math.max(1, Math.min(p?p.stock:99, cart[idx].qty + delta));
+  renderCartItems(); updateCartFab();
+}
+
+function removeFromCart(idx) {
+  cart.splice(idx, 1);
+  renderCartItems(); updateCartFab();
+}
+
+function proceedToDelivery() {
+  if (cart.length === 0) { showToast('⚠️ Votre panier est vide'); return; }
+  closeAllModals();
+  selectedAddrIdx = 0;
+  updateDeliveryDisplay();
+  document.getElementById('modal-delivery').classList.add('open');
+}
+
+function selectAddr(idx) {
+  selectedAddrIdx = idx;
+  document.querySelectorAll('.addr-opt').forEach((el,i) => {
+    el.classList.toggle('selected', i === idx);
+  });
+  updateDeliveryDisplay();
+}
+
+function updateDeliveryDisplay() {
+  const opt = deliveryOptions[selectedAddrIdx];
+  document.getElementById('delivery-fee-display').textContent = opt.fee === 0 ? 'Gratuit' : opt.fee.toLocaleString() + ' FCFA';
+  document.getElementById('delivery-time-display').textContent = opt.time;
+}
+
+function proceedToPayment() {
+  closeAllModals();
+  selectedPayMethod = 'wave';
+  document.querySelectorAll('.pay-method').forEach(el => el.classList.remove('selected'));
+  document.getElementById('pay-wave').classList.add('selected');
+  document.getElementById('phone-input-section').style.display = 'block';
+  updatePaySummary();
+  document.getElementById('modal-payment').classList.add('open');
+}
+
+function selectPay(method) {
+  selectedPayMethod = method;
+  document.querySelectorAll('.pay-method').forEach(el => el.classList.remove('selected'));
+  document.getElementById('pay-' + method).classList.add('selected');
+  document.getElementById('phone-input-section').style.display = method === 'cash' ? 'none' : 'block';
+  updatePaySummary();
+}
+
+function updatePaySummary() {
+  const articlesTotal = cart.reduce((s,c)=>s+(c.price*c.qty),0);
+  const deliveryFee = deliveryOptions[selectedAddrIdx].fee;
+  const feeRate = payFees[selectedPayMethod];
+  const feeAmount = Math.round((articlesTotal + deliveryFee) * feeRate);
+  const grandTotal = articlesTotal + deliveryFee + feeAmount;
+  document.getElementById('pay-articles-total').textContent = articlesTotal.toLocaleString() + ' FCFA';
+  document.getElementById('pay-delivery-cost').textContent = deliveryFee === 0 ? 'Gratuit' : deliveryFee.toLocaleString() + ' FCFA';
+  document.getElementById('pay-fee-label').textContent = `Frais ${payNames[selectedPayMethod]} (${Math.round(feeRate*100)}%)`;
+  document.getElementById('pay-fee-amount').textContent = feeAmount === 0 ? 'Gratuit' : feeAmount.toLocaleString() + ' FCFA';
+  document.getElementById('pay-grand-total').textContent = grandTotal.toLocaleString() + ' FCFA';
+}
+
+function confirmPayment() {
+  const phone = document.getElementById('pay-phone').value.trim();
+  if (selectedPayMethod !== 'cash' && !phone) { showToast('⚠️ Veuillez entrer votre numéro Mobile Money'); return; }
+
+  const btn = document.getElementById('pay-btn');
+  btn.textContent = '⏳ Traitement en cours…';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.textContent = '✓ Confirmer le paiement';
+    btn.disabled = false;
+    const articlesTotal = cart.reduce((s,c)=>s+(c.price*c.qty),0);
+    const deliveryFee = deliveryOptions[selectedAddrIdx].fee;
+    const feeRate = payFees[selectedPayMethod];
+    const feeAmount = Math.round((articlesTotal + deliveryFee) * feeRate);
+    const grandTotal = articlesTotal + deliveryFee + feeAmount;
+    const ref = 'MB' + Date.now().toString().slice(-6);
+    const now = new Date();
+    const timeStr = now.toLocaleTimeString('fr-FR', {hour:'2-digit',minute:'2-digit'});
+
+    // Add to orders list
+    const newOrder = {
+      id: '#' + (1043 + orders.length),
+      date: now.toLocaleDateString('fr-FR', {day:'2-digit',month:'long',year:'numeric'}),
+      items: cart.map(c=>c.name+' x'+c.qty).join(', '),
+      total: grandTotal,
+      payment: payNames[selectedPayMethod],
+      status: 'attente'
+    };
+    orders.unshift(newOrder);
+
+    // Fill confirmation modal
+    document.getElementById('conf-ref').textContent = ref;
+    document.getElementById('conf-amount').textContent = grandTotal.toLocaleString() + ' FCFA';
+    document.getElementById('conf-method').textContent = payNames[selectedPayMethod];
+    document.getElementById('conf-delivery').textContent = deliveryOptions[selectedAddrIdx].name;
+    document.getElementById('t1-time').textContent = timeStr;
+    document.getElementById('t2-time').textContent = timeStr;
+
+    // Clear cart
+    cart = [];
+    updateCartFab();
+    closeAllModals();
+    document.getElementById('modal-confirm').classList.add('open');
+
+    // Simulate delivery progression
+    simulateDelivery();
+  }, 1800);
+}
+
+function simulateDelivery() {
+  const steps = document.querySelectorAll('#tracking-steps .track-step');
+  let current = 2;
+  const interval = setInterval(() => {
+    if (current >= steps.length) { clearInterval(interval); return; }
+    steps[current].classList.remove('active');
+    steps[current].classList.add('done');
+    current++;
+    if (current < steps.length) steps[current].classList.add('active');
+  }, 4000);
+}
+
+// Pay existing order
+function openPayModal(orderId) {
+  currentPayOrderId = orderId;
+  const o = orders.find(x=>x.id===orderId);
+  document.getElementById('pay-existing-title').textContent = '💳 Payer ' + orderId;
+  document.getElementById('pay-existing-content').innerHTML = `
+    <div style="background:var(--cream);border-radius:12px;padding:1rem;margin-bottom:1.5rem">
+      <div class="order-summary-line"><span>Articles</span><span>${o.items}</span></div>
+      <div class="order-summary-line total"><span>Montant</span><span class="val">${o.total.toLocaleString()} FCFA</span></div>
+    </div>
+    <div class="pay-methods" style="margin-bottom:1.25rem">
+      <div class="pay-method selected" onclick="this.parentNode.querySelectorAll('.pay-method').forEach(e=>e.classList.remove('selected'));this.classList.add('selected')">
+        <div class="pay-logo wave">🌊</div><div><div class="pay-name">Wave</div><div class="pay-fee">Frais : 1%</div></div>
+      </div>
+      <div class="pay-method" onclick="this.parentNode.querySelectorAll('.pay-method').forEach(e=>e.classList.remove('selected'));this.classList.add('selected')">
+        <div class="pay-logo flooz">🔴</div><div><div class="pay-name">Flooz</div><div class="pay-fee">Frais : 1.5%</div></div>
+      </div>
+      <div class="pay-method" onclick="this.parentNode.querySelectorAll('.pay-method').forEach(e=>e.classList.remove('selected'));this.classList.add('selected')">
+        <div class="pay-logo tmoney">💚</div><div><div class="pay-name">T-Money</div><div class="pay-fee">Frais : 1%</div></div>
+      </div>
+      <div class="pay-method" onclick="this.parentNode.querySelectorAll('.pay-method').forEach(e=>e.classList.remove('selected'));this.classList.add('selected')">
+        <div class="pay-logo orange">🟠</div><div><div class="pay-name">Orange Money</div><div class="pay-fee">Frais : 1.5%</div></div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Numéro Mobile Money</label>
+      <div class="phone-field">
+        <div class="phone-prefix">+228</div>
+        <input type="tel" id="existing-phone" placeholder="90 00 00 00" style="flex:1;border:1px solid var(--sand);border-radius:8px;padding:10px 14px;font-size:0.9rem;outline:none">
+      </div>
+    </div>
+    <button class="btn-full" onclick="payExistingOrder('${orderId}')">✓ Payer maintenant</button>
+  `;
+  document.getElementById('modal-pay-existing').classList.add('open');
+}
+
+function payExistingOrder(orderId) {
+  const phone = document.getElementById('existing-phone').value.trim();
+  if (!phone) { showToast('⚠️ Entrez votre numéro'); return; }
+  setTimeout(() => {
+    const o = orders.find(x=>x.id===orderId);
+    if (o) o.status = 'livree';
+    closeAllModals();
+    renderOrders('all');
+    showToast('✅ Paiement confirmé pour ' + orderId + ' !');
+  }, 1500);
+  showToast('⏳ Traitement du paiement…');
+}
+
+// Order detail
+function openOrderDetail(orderId) {
+  const o = orders.find(x=>x.id===orderId);
+  if (!o || o.status !== 'attente') {
+    showToast(`📦 Commande ${orderId} — ${o ? (o.status==='livree'?'Livrée ✓':'Annulée') : ''}`);
+    return;
+  }
+  openPayModal(orderId);
+}
+
+function closeAllModals() {
+  document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+}
+
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ====== INIT ======
+renderProducts();
+</script>
+</body>
+</html>
